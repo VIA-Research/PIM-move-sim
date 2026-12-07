@@ -1,8 +1,10 @@
 # pim-move-sim
 
-**pim-move-sim** extends Ramulator to simulate CPU-mediated data movement between conventional DRAM and PIM memory at the cycle level. It models separate DRAM and PIM memory systems and replays copy traces assigned to individual CPU cores. Each destination WRITE is issued only after all source READs it depends on have completed.
+**pim-move-sim** extends Ramulator[^ramulator] to simulate CPU-mediated data movement between conventional DRAM and PIM memory at the cycle level. It models separate DRAM and PIM memory systems and replays copy traces assigned to individual CPU cores. Each destination WRITE is issued only after all source READs it depends on have completed.
 
 The simulator includes a CPU instruction window, a shared last-level cache, and separate DRAM/PIM memory controllers. It runs without PIM hardware or the UPMEM SDK.
+
+[^ramulator]: Ramulator is a DRAM simulator from the SAFARI Research Group at Carnegie Mellon University. [Source code](https://github.com/CMU-SAFARI/ramulator) · [Paper](https://doi.org/10.1109/LCA.2015.2414456)
 
 ## Build and run
 
@@ -50,12 +52,6 @@ cmake -S . -B build-sanitize -DCMAKE_BUILD_TYPE=Debug -DPIMSYS_SANITIZERS=ON
 cmake --build build-sanitize -j 4
 (cd build-sanitize && ctest --output-on-failure)
 ```
-
-## Ramulator attribution
-
-pim-move-sim builds on the memory-system and controller code from Ramulator, developed by the SAFARI Research Group at Carnegie Mellon University. The original copyright notice and MIT license are included in this repository. [Ramulator source](https://github.com/CMU-SAFARI/ramulator) · [MIT license](LICENSE)
-
-Yoongu Kim, Weikun Yang, and Onur Mutlu. [*Ramulator: A Fast and Extensible DRAM Simulator*](https://doi.org/10.1109/LCA.2015.2414456). IEEE Computer Architecture Letters, 2016.
 
 ## Acknowledgement
 
