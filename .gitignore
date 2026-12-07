@@ -1,0 +1,7 @@
+/build*/
+/runs/
+/results/
+/benchmarks/cpu-dpu/bin/
+__pycache__/
+*.py[cod]
+.DS_Store

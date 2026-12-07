@@ -1,0 +1,19 @@
+# Standard         DDR4
+# Number of bits     36
+# Channel             2
+# Rank                1
+# Bank                2
+# Bank group          2
+# Row                16
+# Column             10
+# This mapping considers offset of address value where ADDR[2:0] is considered as offset of BL
+
+Co  2:0 = 5:3
+Bg  0 = 6
+Co  9:3 = 13:7
+Ro  2:0 = 16:14
+Bg  1 = 17
+Ba  1:0 = 19:18
+Ro  15:3 = 32:20
+Ra  0 = 33
+Ch  1:0 = 35:34
