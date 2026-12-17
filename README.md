@@ -1,6 +1,6 @@
-# pim-move-sim
+# PIM-move-sim
 
-**pim-move-sim** extends Ramulator<sup>[1](#ramulator-note)</sup> to simulate CPU-mediated data movement between conventional DRAM and PIM memory at the cycle level. It models separate DRAM and PIM memory systems and replays copy traces assigned to individual CPU cores. Each destination WRITE is issued only after all source READs it depends on have completed.
+**PIM-move-sim** extends Ramulator<sup>[1](#ramulator-note)</sup> to simulate CPU-mediated data movement between conventional DRAM and PIM memory at the cycle level. It models separate DRAM and PIM memory systems and replays copy traces assigned to individual CPU cores. Each destination WRITE is issued only after all source READs it depends on have completed.
 
 The simulator includes a CPU instruction window, a shared last-level cache, and separate DRAM/PIM memory controllers. It runs without PIM hardware or the UPMEM SDK.
 
@@ -13,8 +13,8 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j 4
 (cd build && ctest --output-on-failure)
 
-./build/pim-move-sim configs/d2p.cfg
-./build/pim-move-sim configs/p2d.cfg
+./build/PIM-move-sim configs/d2p.cfg
+./build/PIM-move-sim configs/p2d.cfg
 ```
 
 Each example replays a supplied trace set for a **1 MiB transfer across 512 modeled DPUs**. The trace files are in `traces/D2P/1MB/` and `traces/P2D/1MB/`. Each direction assigns 32 trace files across eight simulated cores.
